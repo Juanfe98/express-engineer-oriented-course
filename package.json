@@ -16,6 +16,8 @@
     "morgan": "^1.10.1",
     "pino": "^10.3.1",
     "rate-limit-redis": "^5.0.0",
+    "reflect-metadata": "^0.2.2",
+    "typedi": "^0.10.0",
     "zod": "^4.4.3"
   },
   "scripts": {
@@ -37,7 +39,10 @@
     "test:coverage": "vitest run --coverage",
     "test:m14": "vitest run src/module-14",
     "m15": "tsx watch src/module-15/index.ts",
-    "typecheck": "tsc --noEmit"
+    "build:m16": "tsc -p src/module-16/tsconfig.json",
+    "m16": "npm run build:m16 && node --enable-source-maps dist/module-16/index.js",
+    "typecheck": "tsc --noEmit",
+    "typecheck:m16": "tsc -p src/module-16/tsconfig.json --noEmit"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",

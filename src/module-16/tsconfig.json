@@ -1,0 +1,28 @@
+{
+  // ============================================================================
+  // MODULE 16: TypeScript config for the TypeDI module
+  // ============================================================================
+  // We extend the root tsconfig and turn on the two flags TypeDI requires:
+  //
+  //   experimentalDecorators  → enable TS legacy decorators (@Service, @Inject)
+  //   emitDecoratorMetadata   → emit design:type / design:paramtypes metadata
+  //                             so reflect-metadata + TypeDI can resolve
+  //                             constructor parameter types automatically.
+  //
+  // Module 16 is compiled with `tsc` (not `tsx`). The reason: tsx is built on
+  // esbuild, and esbuild deliberately ignores emitDecoratorMetadata — without
+  // that metadata, TypeDI can't resolve class-typed constructor parameters.
+  // The m16 npm script compiles to `dist/module-16/` and runs the output
+  // directly with Node, which gives us the metadata we need.
+  // ============================================================================
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "outDir": "../../dist/module-16",
+    "rootDir": ".",
+    "noEmit": false,
+    "sourceMap": true
+  },
+  "include": ["./**/*.ts"]
+}
