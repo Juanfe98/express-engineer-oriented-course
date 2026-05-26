@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    // Target Node.js 20+ — ES2022 gives us top-level await, class fields, etc.
+    "target": "ES2022",
+
+    // NodeNext: correct setting for Node.js ESM projects ("type":"module" in package.json).
+    // Requires .js extensions in import paths (tsx resolves .js → .ts at runtime).
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+
+    // strict: true enables all strict checks at once:
+    //   strictNullChecks, strictFunctionTypes, strictBindCallApply,
+    //   noImplicitAny, noImplicitThis, alwaysStrict, strictPropertyInitialization
+    "strict": true,
+
+    // Allows default imports from CommonJS modules (e.g. import express from 'express')
+    "esModuleInterop": true,
+
+    // Skip type-checking .d.ts files in node_modules — faster, avoids lib conflicts
+    "skipLibCheck": true,
+
+    // Type-check only, no output — tsx handles transpilation at runtime
+    "noEmit": true,
+
+    // Catch more mistakes
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false
+  },
+  "include": ["src/module-15/**/*.ts"]
+}
