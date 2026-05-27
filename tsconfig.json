@@ -24,7 +24,12 @@
 
     // Catch more mistakes
     "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": false
+    "exactOptionalPropertyTypes": false,
+
+    // Module 16 (TypeDI) needs TS legacy decorators + reflected metadata.
+    // Harmless for modules that don't use decorators (no emit changes).
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
   },
   "include": ["src/module-15/**/*.ts"]
 }
